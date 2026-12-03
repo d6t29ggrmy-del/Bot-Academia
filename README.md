@@ -1,7 +1,8 @@
-# Bot Academia — reservas automáticas (v2.5)
+# Bot Academia — reservas automáticas (v2.6)
 
 Robô que reserva as aulas do Jaime e da Ana Elisa na Walton Family Whole Health & Fitness,
-cria o evento no calendário "Academia" do iCloud (com convite para a Ana Elisa) e avisa no WhatsApp.
+cria o evento no calendário "Academia" do iCloud (com convite para a Ana Elisa) e avisa no WhatsApp do Jaime.
+Desde a v2.6 os avisos de WhatsApp vão só para o Jaime; a Ana Elisa acompanha tudo pelos convites do calendário.
 
 | Aula | Dia | Horário |
 |---|---|---|
@@ -30,6 +31,8 @@ cria o evento no calendário "Academia" do iCloud (com convite para a Ana Elisa)
 
 ## Passo 3 — WhatsApp da Ana Elisa (CallMeBot)
 
+> Desde a v2.6 este passo não é mais necessário: o robô não envia WhatsApp para a Ana Elisa.
+
 No celular dela, abra **callmebot.com/blog/free-api-whatsapp-messages** no Chrome e veja o número
 atual do robô (ele muda de tempos em tempos). Adicione esse número aos contatos, mande pelo WhatsApp a mensagem
 `I allow callmebot to send me messages` e anote a **apikey** que chegar.
@@ -47,8 +50,8 @@ No repositório: **Settings → Secrets and variables → Actions → New reposi
 | `ANA_EMAIL` | e-mail da Ana Elisa para o convite |
 | `WA_PHONE_JAIME` | seu número com código do país (ex.: +1479…) |
 | `WA_APIKEY_JAIME` | sua apikey do CallMeBot |
-| `WA_PHONE_ANA` | número da Ana Elisa |
-| `WA_APIKEY_ANA` | apikey dela (Passo 3) |
+| `WA_PHONE_ANA` | número da Ana Elisa (não usado desde a v2.6) |
+| `WA_APIKEY_ANA` | apikey dela (não usado desde a v2.6) |
 
 ## Passo 5 — Testes
 

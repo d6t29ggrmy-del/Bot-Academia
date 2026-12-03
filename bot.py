@@ -1,5 +1,6 @@
 """
 Bot Academia — Walton Family Whole Health & Fitness (Club Automation)
+v2.6 — WhatsApp só para o Jaime (a Ana acompanha pelo calendário)
 v2.5 — cancelar aula lotada (janela travada) pelo Unregister da lista MY EVENTS
 v2.4 — números de telefone escondidos no log
 v2.3 — aula lotada/fechada ("Full"/"Closed"): confere a inscrição em MY EVENTS da página inicial do portal
@@ -18,14 +19,14 @@ O que faz, a cada execução:
      inscrição e garante que todos os membros (Jaime e Ana Elisa) estejam inscritos.
   4. Para toda data em que os membros estão inscritos, garante que exista um
      evento no calendário "Academia" do iCloud, com a Ana Elisa convidada.
-  5. Avisa no WhatsApp (CallMeBot) quando fizer uma reserva nova.
+  5. Avisa no WhatsApp (CallMeBot) do Jaime quando fizer uma reserva nova.
 
 Variáveis de ambiente (GitHub Secrets):
   CA_USERNAME, CA_PASSWORD           login do portal
   ICLOUD_EMAIL, ICLOUD_APP_PASSWORD  Apple ID + senha de app (calendário)
   ANA_EMAIL                          e-mail da Ana Elisa para o convite
   WA_PHONE_JAIME, WA_APIKEY_JAIME    CallMeBot do Jaime
-  WA_PHONE_ANA, WA_APIKEY_ANA        CallMeBot da Ana Elisa
+  WA_PHONE_ANA, WA_APIKEY_ANA        (não usados desde a v2.6)
 Opcionais:
   DRY_RUN=true        só verifica e relata, não reserva nem cria eventos
   SKIP_CALENDAR=true  não mexe no calendário
@@ -97,9 +98,9 @@ def normalizar_telefone(phone):
 
 
 def whatsapp(text, only_jaime=False):
+    # v2.6: avisos só para o Jaime — a Ana Elisa acompanha pelos convites do calendário "Academia".
+    # (only_jaime fica por compatibilidade; os Secrets WA_PHONE_ANA / WA_APIKEY_ANA não são mais usados.)
     targets = [("JAIME", os.getenv("WA_PHONE_JAIME"), os.getenv("WA_APIKEY_JAIME"))]
-    if not only_jaime:
-        targets.append(("ANA", os.getenv("WA_PHONE_ANA"), os.getenv("WA_APIKEY_ANA")))
     for who, phone, key in targets:
         phone = normalizar_telefone(phone)
         if not phone or not key:
